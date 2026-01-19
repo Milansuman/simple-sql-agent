@@ -1,0 +1,25 @@
+{
+  "name": "sql-agent",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc",
+    "dev": "dotenv -- node dist/main.js"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.9",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.1.15",
+    "@langchain/groq": "^1.0.3",
+    "dotenv-cli": "^11.0.0",
+    "langchain": "^1.2.10",
+    "zod": "^4.3.5"
+  }
+}
