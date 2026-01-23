@@ -7,5 +7,6 @@ requires-python = ">=3.12"
 dependencies = [
     "langchain>=1.2.6",
     "langchain-groq>=1.1.1",
+    "netra-sdk>=0.1.63",
     "python-dotenv>=1.2.1",
 ]

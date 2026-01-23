@@ -4,14 +4,23 @@ from langchain.messages import AnyMessage
 from langchain.tools import tool
 from dotenv import load_dotenv
 import os
+from netra import Netra
+from netra.decorators import task
 
 load_dotenv()
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+NETRA_API_KEY = os.getenv("NETRA_API_KEY")
 
-llm = ChatGroq(api_key=GROQ_API_KEY, model="llama-3.3-70b-versatile")
+llm = ChatGroq(api_key=GROQ_API_KEY, model="openai/gpt-oss-120b")
+
+Netra.init(
+    headers=f"x-api-key={NETRA_API_KEY}",
+    app_name="sql-agent-python",
+)
 
 @tool
+@task
 def get_schema_info(table_name: str) -> str:
     """Get the schema information for database tables. Pass 'all' to see all tables, or pass a specific table name (users, orders, products).
     
